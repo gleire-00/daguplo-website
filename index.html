@@ -426,7 +426,26 @@
             <span>Website proposal by Rigeel G. Daguplo &middot; BSIT-2C</span>
         </div>
 </footer>
+<script>
+  document.getElementById("preorder-form").onsubmit = function (event) {
+    event.preventDefault();
 
+    var f = this;
+    document.getElementById("summary-text").textContent =
+      f.customer.value + " (" + f.phone.value + "): " +
+      f.qty.value + " x " + f.size.value + " " + f.filling.value +
+      ", " + f.time.value + ", " + f.mode.value +
+      ". Note: " + (f.note.value || "none");
+
+    document.getElementById("summary").classList.add("show");
+  };
+
+  document.getElementById("contact-form").onsubmit = function (event) {
+    event.preventDefault();
+    document.getElementById("contact-done").classList.add("show");
+    this.reset();
+  };
+</script>
 </body>
 
 </html>
